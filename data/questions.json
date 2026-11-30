@@ -1,0 +1,12 @@
+[
+  {"jeu": "mojeu", "extension": "base", "langue": "fr", "numero": "0001", "categorie": "Histoire", "question": "En quelle année a eu lieu la prise de la Bastille, marquant le début de la Révolution française ?", "reponse": "1789"},
+  {"jeu": "mojeu", "extension": "base", "langue": "fr", "numero": "0002", "categorie": "Géographie", "question": "Quelle est la capitale de l'Australie ?", "reponse": "Canberra"},
+  {"jeu": "mojeu", "extension": "base", "langue": "fr", "numero": "0003", "categorie": "Mathématiques", "question": "Combien de côtés possède un hexagone ?", "reponse": "Six"},
+  {"jeu": "mojeu", "extension": "base", "langue": "fr", "numero": "0004", "categorie": "Géographie", "question": "Quel est le plus grand océan du monde ?", "reponse": "L'océan Pacifique"},
+  {"jeu": "mojeu", "extension": "base", "langue": "fr", "numero": "0005", "categorie": "Arts", "question": "Qui a peint La Joconde ?", "reponse": "Léonard de Vinci"},
+  {"jeu": "mojeu", "extension": "base", "langue": "fr", "numero": "0006", "categorie": "Sciences", "question": "Quel est le symbole chimique de l'or ?", "reponse": "Au"},
+  {"jeu": "mojeu", "extension": "base", "langue": "fr", "numero": "0007", "categorie": "Sciences", "question": "Quelle est la planète la plus proche du Soleil ?", "reponse": "Mercure"},
+  {"jeu": "mojeu", "extension": "base", "langue": "fr", "numero": "0008", "categorie": "Culture générale", "question": "Combien de cordes possède une guitare classique ?", "reponse": "Six"},
+  {"jeu": "mojeu", "extension": "base", "langue": "fr", "numero": "0009", "categorie": "Géographie", "question": "Quel fleuve traverse Paris ?", "reponse": "La Seine"},
+  {"jeu": "mojeu", "extension": "base", "langue": "fr", "numero": "0010", "categorie": "Histoire", "question": "En quelle année l'homme a-t-il marché pour la première fois sur la Lune ?", "reponse": "1969"}
+]

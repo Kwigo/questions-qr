@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <title>Planche de cartes (prototype)</title>
+  <style>
+    /* Une carte = 13 x 6 cm. Recto : question. Verso : réponse et QR code. */
+    @page { size: A4; margin: 10mm; }
+    body { font-family: Arial, Helvetica, sans-serif; margin: 0; }
+    .controles { padding: 8px; background: #eee; }
+    .controles label { margin-right: 12px; }
+    @media print { .controles { display: none; } }
+    .grille { display: grid; grid-template-columns: 13cm 13cm; gap: 6mm; justify-content: start; }
+    .carte {
+      width: 13cm; height: 6cm; box-sizing: border-box;
+      border: 0.3mm dashed #777; padding: 4mm; position: relative;
+      page-break-inside: avoid; display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .recto .numero { font-size: 9pt; color: #333; }
+    .recto .question { font-size: 16pt; font-weight: bold; }
+    .verso { flex-direction: row; align-items: center; gap: 4mm; }
+    .verso .qr { width: 50mm; height: 50mm; flex: 0 0 50mm; }
+    .verso .qr svg { width: 50mm; height: 50mm; display: block; }
+    .verso .reponse { font-size: 16pt; font-weight: bold; }
+    .verso .numero { font-size: 9pt; color: #333; }
+    .repere { position: absolute; left: 0; top: 0; width: 3mm; height: 3mm; background: #000; }
+  </style>
+  <script src="lib/qrcode.js"></script>
+</head>
+<body>
+  <div class="controles">
+    <label>Numéro de départ <input id="depart" type="number" min="1" value="1"></label>
+    <label>Nombre de cartes <input id="nombre" type="number" min="1" value="10"></label>
+    <button id="generer" type="button">Générer</button>
+    <button onclick="window.print()" type="button">Imprimer</button>
+    <p>Format prototype : recto (question) et verso (réponse et QR) côte à côte, à découper puis coller. L'impression recto/verso sera gérée à l'itération 2.</p>
+  </div>
+  <div id="grille" class="grille"></div>
+
+  <script>
+    'use strict';
+    const TAILLE_QR = 4; // taille d'une cellule du QR en px, sortie SVG
+    let questions = [];
+
+    function identifiant(q) {
+      return `MJ1:${q.jeu}:${q.extension}:${q.langue}:${q.numero}`;
+    }
+
+    function qrSvg(texte) {
+      const qr = qrcode(0, 'M');
+      qr.addData(texte);
+      qr.make();
+      return qr.createSvgTag(TAILLE_QR, 0);
+    }
+
+    function dessiner() {
+      const depart = parseInt(document.getElementById('depart').value, 10) || 1;
+      const nombre = parseInt(document.getElementById('nombre').value, 10) || 1;
+      const grille = document.getElementById('grille');
+      grille.innerHTML = '';
+      const selection = questions.filter((q) => {
+        const n = parseInt(q.numero, 10);
+        return n >= depart && n < depart + nombre;
+      });
+      selection.forEach((q) => {
+        const recto = document.createElement('div');
+        recto.className = 'carte recto';
+        recto.innerHTML = `<div class="numero">Carte ${q.numero} · ${q.categorie}</div>
+          <div class="question"></div>`;
+        recto.querySelector('.question').textContent = q.question;
+
+        const verso = document.createElement('div');
+        verso.className = 'carte verso';
+        verso.innerHTML = `<div class="qr">${qrSvg(identifiant(q))}</div>
+          <div><div class="numero">Carte ${q.numero}</div><div class="reponse"></div></div>`;
+        verso.querySelector('.reponse').textContent = q.reponse;
+
+        grille.appendChild(recto);
+        grille.appendChild(verso);
+      });
+    }
+
+    document.getElementById('generer').addEventListener('click', dessiner);
+
+    fetch('data/questions.json')
+      .then((r) => r.json())
+      .then((liste) => { questions = liste; dessiner(); });
+  </script>
+</body>
+</html>

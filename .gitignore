@@ -1,0 +1,15 @@
+# Fichiers du système et de l'éditeur
+Thumbs.db
+desktop.ini
+.DS_Store
+.vscode/
+.idea/
+
+# Données de test : ne jamais publier (contiennent des données de sessions)
+journal-*.json
+*.journal.json
+
+# Fichiers temporaires
+*.tmp
+*.log
+node_modules/

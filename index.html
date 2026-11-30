@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="fr" class="mode-malvoyant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lecteur de cartes (prototype)</title>
+  <meta name="theme-color" content="#000000">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Lecteur de cartes</h1>
+    <p class="mention">Prototype. Tous droits réservés.</p>
+  </header>
+
+  <main>
+    <section id="ecran-accueil">
+      <button id="btn-demarrer" class="principal" type="button">Démarrer</button>
+    </section>
+
+    <section id="ecran-scan" hidden>
+      <video id="video" playsinline muted></video>
+      <p class="aide">Placez le téléphone au-dessus du QR code de la carte, face à la caméra.</p>
+      <button id="btn-saisie" class="secondaire" type="button">Saisir le numéro</button>
+      <button id="btn-dictee" class="secondaire" type="button">Dicter le numéro</button>
+      <form id="form-saisie" hidden>
+        <label for="champ-numero">Numéro de la carte, à quatre chiffres</label>
+        <input id="champ-numero" inputmode="numeric" maxlength="4" autocomplete="off">
+        <button type="submit" class="principal">Valider</button>
+      </form>
+    </section>
+
+    <section id="ecran-carte" hidden>
+      <p id="carte-titre" class="titre-carte"></p>
+      <p id="carte-question" class="texte-carte"></p>
+      <button id="btn-relire" class="secondaire" type="button">Relire la question</button>
+      <button id="btn-reponse" class="secondaire" type="button">Lire la réponse</button>
+      <button id="btn-suivante" class="principal" type="button">Carte suivante</button>
+    </section>
+
+    <section id="ecran-reglages" hidden>
+      <h2>Réglages</h2>
+      <label for="select-mode">Mode d'affichage</label>
+      <select id="select-mode">
+        <option value="malvoyant">Malvoyant (par défaut)</option>
+        <option value="handicap">Personnes en situation de handicap</option>
+      </select>
+      <label for="vitesse">Vitesse de la voix</label>
+      <input id="vitesse" type="range" min="0.5" max="1.5" step="0.1">
+      <button id="btn-retour-reglages" class="secondaire" type="button">Retour</button>
+    </section>
+
+    <section id="ecran-journal" hidden>
+      <h2>Journal de test</h2>
+      <p id="journal-nb"></p>
+      <button id="btn-export" class="principal" type="button">Exporter le journal</button>
+      <button id="btn-effacer" class="secondaire" type="button">Effacer le journal</button>
+      <button id="btn-retour-journal" class="secondaire" type="button">Retour</button>
+    </section>
+
+    <nav id="menu" hidden>
+      <button id="menu-scan" type="button">Scanner</button>
+      <button id="menu-reglages" type="button">Réglages</button>
+      <button id="menu-journal" type="button">Journal</button>
+    </nav>
+
+    <p id="statut" role="status" aria-live="polite"></p>
+  </main>
+
+  <canvas id="canvas" hidden></canvas>
+  <script src="lib/jsQR.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
